@@ -2,17 +2,7 @@ from datetime import date, timedelta
 
 import requests
 
-from constants import (
-	DAILY_WEATHER_VARIABLES,
-	GEOCODING_API_URL,
-	WEATHER_API_MAX_FORECAST_DAYS,
-	WEATHER_API_MAX_PAST_DAYS,
-	WEATHER_API_TIMEOUT_SECONDS,
-	WEATHER_ARCHIVE_API_URL,
-	WEATHER_ARCHIVE_EARLIEST_YEAR,
-	WEATHER_API_URL,
-)
-
+from constants import DAILY_WEATHER_VARIABLES, GEOCODING_API_URL, WEATHER_API_MAX_FORECAST_DAYS, WEATHER_API_MAX_PAST_DAYS, WEATHER_API_TIMEOUT_SECONDS, WEATHER_ARCHIVE_API_URL, WEATHER_ARCHIVE_EARLIEST_YEAR, WEATHER_API_URL
 
 def get_weather(city: str, weather_date: date) -> dict:
 	"""Look up a city's coordinates and fetch daily weather for the requested date."""
