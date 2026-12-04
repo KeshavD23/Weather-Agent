@@ -2,8 +2,8 @@ class ConversationMemory:
     def __init__(self):
         self.memory = []
 
-    def add_message(self,role, message):
-        self.memory.append({ "role": role, "message": message })
+    def add_message(self,role, content):
+        self.memory.append({ "role": role, "content": content })
 
     def get_history(self):
         return self.memory.copy()

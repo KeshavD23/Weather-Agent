@@ -36,7 +36,15 @@ def call_groq(messages: list) -> str:
     if not choices:
         raise ValueError("No response choices returned")
 
-    return choices[0].get("message", {})
+    assistant_message = choices[0].get("message")
+
+    if not isinstance(assistant_message, dict):
+        raise ValueError("Invalid assistant message returned by Groq")
+
+    if not assistant_message.get("content") and not assistant_message.get("tool_calls"):
+        raise ValueError("Groq returned neither content nor tool calls")
+
+    return assistant_message
 
 
 if __name__ == "__main__":
