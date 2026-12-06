@@ -9,3 +9,9 @@ Open-Meteo's historical archive, which starts in 1940.
 Groq key to `.env`; model and timeout settings can also be configured there.
 The `.env` file is ignored by Git. Install dependencies with
 `pip install -r requirements.txt`.
+
+## Web interface
+
+Start the Flask chat interface with `python web.py`, then open
+`http://127.0.0.1:5000` in your browser. The terminal chatbot can still be
+started with `python main.py`.
