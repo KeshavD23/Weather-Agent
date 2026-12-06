@@ -28,7 +28,6 @@ def call_groq(messages: list) -> str:
         },
         timeout=GROQ_API_TIMEOUT_SECONDS
     )
-
     response.raise_for_status()
 
     choices = response.json().get("choices", [])

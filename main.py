@@ -1,8 +1,8 @@
-from app.chat import ChatApplication
+from app.chat import AgentChat
 
 
 def main():
-    chatbot = ChatApplication()
+    chatbot = AgentChat()
 
     print("Weather Chatbot Started!")
     print("Type 'exit' to quit.\n")
@@ -15,7 +15,7 @@ def main():
 
         try:
             response = chatbot.chat(user_input)
-            print(f"Bot: {response}\n")
+            print(f"Agent: {response}\n")
 
         except Exception as error:
             print(f"Error: {error}")

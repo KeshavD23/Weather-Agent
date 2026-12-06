@@ -1,4 +1,3 @@
-
 class ConversationMemory:
     def __init__(self):
         self.memory = []
@@ -19,7 +18,7 @@ class ConversationMemory:
 if __name__ == "__main__":
     memory = ConversationMemory()
 
-    memory.add_message({"role": "user", "content": "Hello"}})
+    memory.add_message({"role": "user", "content": "Hello"})
     memory.add_message({"role": "assistant","content": "Hi! How can I help?"})
 
     print(memory.get_history())
