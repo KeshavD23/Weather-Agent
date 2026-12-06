@@ -14,4 +14,5 @@ The `.env` file is ignored by Git. Install dependencies with
 
 Start the Flask chat interface with `python web.py`, then open
 `http://127.0.0.1:5000` in your browser. The terminal chatbot can still be
-started with `python main.py`.
+started with `python main.py`. Assistant replies support sanitized Markdown
+formatting.

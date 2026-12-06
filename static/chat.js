@@ -3,7 +3,7 @@ const input = document.querySelector("#message-input");
 const sendButton = document.querySelector("#send-button");
 const messages = document.querySelector("#messages");
 
-function addMessage(text, sender, isError = false) {
+function addMessage(text, sender, isError = false, safeHtml = null) {
   const message = document.createElement("div");
   message.className = `message ${sender}-message${isError ? " error-message" : ""}`;
 
@@ -16,7 +16,11 @@ function addMessage(text, sender, isError = false) {
   }
 
   const content = document.createElement("p");
-  content.textContent = text;
+  if (sender === "assistant" && !isError && typeof safeHtml === "string") {
+    content.innerHTML = safeHtml;
+  } else {
+    content.textContent = text;
+  }
   message.append(content);
   messages.append(message);
   messages.scrollTop = messages.scrollHeight;
@@ -44,7 +48,7 @@ form.addEventListener("submit", async (event) => {
       throw new Error(result.error || "The assistant could not respond.");
     }
 
-    addMessage(result.response, "assistant");
+    addMessage(result.response, "assistant", false, result.html);
   } catch (error) {
     addMessage(error.message || "Unable to reach the assistant. Please try again.", "assistant", true);
   } finally {
